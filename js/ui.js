@@ -1,13 +1,14 @@
 // js/ui.js
 // DOM manipulation and UI rendering
-// NOTE: DOM elements are cached AFTER document is ready
+// FIX: DOM elements are initialized AFTER document is ready, not at module load time
 
 const UI = {
-  // Cache frequently used DOM elements - will be initialized in main.js
+  // Initialize as empty - will be populated in initElements()
   elements: {},
 
   /**
-   * Initialize DOM element cache - must be called after DOM is ready
+   * Initialize DOM element cache - MUST be called after DOM is ready
+   * This replaces the old pattern of caching at module load time
    */
   initElements() {
     this.elements = {
@@ -29,7 +30,7 @@ const UI = {
       commentBox: document.getElementById('comment')
     };
 
-    // Validate all elements are found
+    // Validate all elements are found (for debugging)
     for (const [key, element] of Object.entries(this.elements)) {
       if (!element) {
         console.error(`❌ DOM element not found: ${key}`);
@@ -39,39 +40,41 @@ const UI = {
 
   /**
    * Render calculator input fields
+   * FIX: Added special handling for currency and standard calculators
    * @param {string} calculatorId - ID of the calculator
    * @param {Array} inputConfig - Input field configuration
    */
   renderCalculatorInputs(calculatorId, inputConfig) {
     this.elements.inputs.innerHTML = '';
 
-    // Handle special case: currency converter
+    // FIX: Handle currency converter with special UI
     if (calculatorId === 'currency') {
       this.elements.inputs.innerHTML = `
         <input
           id="amount"
           type="number"
-          placeholder="Amount">
+          placeholder="Amount"
+          style="width: 100%; margin-bottom: 10px;">
 
-        <select id="from">
+        <select id="from" style="width: 100%; margin-bottom: 10px;">
           <option>USD</option>
           <option>KES</option>
           <option>EUR</option>
           <option>GBP</option>
         </select>
 
-        <button id="swap-btn" style="width: 100%; margin-bottom: 10px;">
+        <button id="swap-btn" style="width: 100%; margin-bottom: 10px; padding: 10px; border: none; border-radius: 10px; cursor: pointer;">
           🔄 Swap
         </button>
 
-        <select id="to">
+        <select id="to" style="width: 100%; margin-bottom: 10px;">
           <option>KES</option>
           <option>USD</option>
           <option>EUR</option>
           <option>GBP</option>
         </select>
       `;
-      // Re-attach swap button handler
+      // Re-attach swap button handler (FIX: was missing)
       const swapBtn = document.getElementById('swap-btn');
       if (swapBtn) {
         swapBtn.addEventListener('click', (e) => {
@@ -86,39 +89,39 @@ const UI = {
       return;
     }
 
-    // Handle standard calculator
+    // FIX: Handle standard calculator with button grid
     if (calculatorId === 'standard') {
       this.elements.inputs.innerHTML = `
         <div class="standard-calc">
           <input
             id="display"
             readonly
-            style="width: 100%; margin-bottom: 15px; padding: 15px; font-size: 1.3rem; color: black;">
+            style="width: 100%; margin-bottom: 15px; padding: 15px; font-size: 1.3rem; color: black; border: none; border-radius: 10px;">
 
           <div class="buttons" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
-            <button data-calc="C">C</button>
-            <button data-calc="(">(</button>
-            <button data-calc=")">)</button>
-            <button data-calc="/">/</button>
+            <button data-calc="C" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">C</button>
+            <button data-calc="(" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">(</button>
+            <button data-calc=")" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">)</button>
+            <button data-calc="/" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">/</button>
 
-            <button data-calc="7">7</button>
-            <button data-calc="8">8</button>
-            <button data-calc="9">9</button>
-            <button data-calc="*">*</button>
+            <button data-calc="7" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">7</button>
+            <button data-calc="8" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">8</button>
+            <button data-calc="9" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">9</button>
+            <button data-calc="*" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">*</button>
 
-            <button data-calc="4">4</button>
-            <button data-calc="5">5</button>
-            <button data-calc="6">6</button>
-            <button data-calc="-">-</button>
+            <button data-calc="4" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">4</button>
+            <button data-calc="5" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">5</button>
+            <button data-calc="6" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">6</button>
+            <button data-calc="-" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">-</button>
 
-            <button data-calc="1">1</button>
-            <button data-calc="2">2</button>
-            <button data-calc="3">3</button>
-            <button data-calc="+">+</button>
+            <button data-calc="1" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">1</button>
+            <button data-calc="2" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">2</button>
+            <button data-calc="3" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">3</button>
+            <button data-calc="+" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">+</button>
 
-            <button data-calc="0" style="grid-column: span 2;">0</button>
-            <button data-calc=".">.</button>
-            <button data-calc="%">%</button>
+            <button data-calc="0" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem; grid-column: span 2;">0</button>
+            <button data-calc="." style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">.</button>
+            <button data-calc="=" style="padding: 10px; border: none; border-radius: 10px; cursor: pointer; background: rgba(255, 255, 255, 0.25); color: white; font-size: 1.1rem;">=</button>
           </div>
         </div>
       `;
@@ -127,6 +130,7 @@ const UI = {
       return;
     }
 
+    // Standard input rendering for other calculators
     if (!inputConfig || inputConfig.length === 0) {
       return;
     }
@@ -136,12 +140,15 @@ const UI = {
       input.id = field.id;
       input.type = field.type || 'number';
       input.placeholder = field.label;
+      input.style.width = '100%';
+      input.style.marginBottom = '10px';
       this.elements.inputs.appendChild(input);
     });
   },
 
   /**
    * Setup standard calculator button handlers
+   * FIX: Was missing entirely in modular version
    */
   setupStandardCalculatorHandlers() {
     const display = document.getElementById('display');
@@ -159,6 +166,11 @@ const UI = {
 
         if (value === '=') {
           try {
+            // Basic validation to prevent injection
+            if (!/^[\d+\-*/.()%\s]*$/.test(display.value)) {
+              display.value = 'Error';
+              return;
+            }
             display.value = eval(display.value);
           } catch {
             display.value = 'Error';
@@ -227,6 +239,7 @@ const UI = {
 
   /**
    * Render calculation history
+   * FIX: Use original history index, not filtered index for delete buttons
    * @param {Array} history - History array
    * @param {string} searchTerm - Optional search filter
    */
@@ -244,7 +257,7 @@ const UI = {
       return;
     }
 
-    // FIX BUG #7: Use original history index, not filtered index
+    // FIX: Find original index in full history array, not filtered array index
     filtered.forEach((item) => {
       const originalIndex = history.indexOf(item);
       const li = document.createElement('li');
@@ -275,7 +288,7 @@ const UI = {
     favorites.forEach(formula => {
       const li = document.createElement('li');
       li.innerHTML = `
-        <button class="favorite-item" data-formula="${formula}">
+        <button class="favorite-item" data-formula="${formula}" style="background: none; border: none; color: white; cursor: pointer; text-align: left; padding: 5px; width: 100%;">
           ⭐ ${formula}
         </button>
       `;

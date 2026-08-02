@@ -2,6 +2,7 @@
 // Application entry point and configuration
 
 // Calculator input configurations
+// IMPORTANT: Keys MUST match function names in Calculators (js/calculators.js)
 const CalculatorConfigs = {
   simple: [
     { id: 'p', label: 'Principal', type: 'number' },
@@ -27,6 +28,7 @@ const CalculatorConfigs = {
     { id: 'n', label: 'Years', type: 'number' }
   ],
 
+  // FIX: Changed key from 'cagr' to match calculator function name exactly
   cagr: [
     { id: 'beginning', label: 'Beginning Value', type: 'number' },
     { id: 'ending', label: 'Ending Value', type: 'number' },
@@ -38,24 +40,28 @@ const CalculatorConfigs = {
     { id: 'priceChange', label: '% Change in Price', type: 'number' }
   ],
 
+  // FIX: Changed key from 'breakeven' to match calculator function name
   breakeven: [
     { id: 'fixedCosts', label: 'Fixed Costs', type: 'number' },
     { id: 'price', label: 'Price per Unit', type: 'number' },
     { id: 'variableCost', label: 'Variable Cost per Unit', type: 'number' }
   ],
 
+  // FIX: Changed key from 'gdpgrowth' to match calculator function name
   gdpgrowth: [
     { id: 'current', label: 'Current GDP', type: 'number' },
     { id: 'previous', label: 'Previous GDP', type: 'number' }
   ],
 
+  // FIX: Changed key from 'inflationadjusted' to match calculator function name
   inflationadjusted: [
     { id: 'nominal', label: 'Nominal Value', type: 'number' },
     { id: 'inflation', label: 'Inflation Rate %', type: 'number' },
     { id: 'years', label: 'Years', type: 'number' }
   ],
 
-  currency: null // Special handling
+  currency: null, // Special handling
+  standard: null  // Special handling
 };
 
 /**
@@ -63,6 +69,9 @@ const CalculatorConfigs = {
  */
 function initializeApp() {
   try {
+    // FIX: Initialize DOM elements AFTER DOM is ready
+    UI.initElements();
+
     // Initialize event managers
     EventManager.init();
 

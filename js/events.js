@@ -29,6 +29,7 @@ const EventManager = {
 
   /**
    * Setup calculation button
+   * FIX: Handle standard calculator, currency converter, and all other calculators
    */
   setupCalculation() {
     UI.elements.calculateBtn.addEventListener('click', async () => {
@@ -42,33 +43,65 @@ const EventManager = {
 
         const inputs = UI.getInputValues();
 
+        // FIX: Special handling for standard calculator
+        if (formulaId === 'standard') {
+          const display = document.getElementById('display');
+          if (!display || !display.value) {
+            UI.displayError('Please enter an expression');
+            return;
+          }
+          try {
+            const result = Calculators.standard(display.value);
+            UI.displayResult(result, formulaId);
+            const history = Storage.saveToHistory(formulaId, result);
+            UI.renderHistory(history);
+            UI.updateDashboard(history);
+            UI.updateChart(history);
+          } catch (error) {
+            UI.displayError(error.message || 'Calculation failed');
+          }
+          return;
+        }
+
+        // Handle special case: currency converter
+        if (formulaId === 'currency') {
+          const amount = inputs.amount;
+          const from = document.getElementById('from')?.value;
+          const to = document.getElementById('to')?.value;
+
+          if (!amount || !from || !to) {
+            UI.displayError('Please enter amount and select currencies');
+            return;
+          }
+
+          try {
+            const result = await APIService.convertCurrency(amount, from, to);
+            UI.displayResult(result, `${from} → ${to}`);
+            const history = Storage.saveToHistory(`${from} → ${to}`, result);
+            UI.renderHistory(history);
+            UI.updateDashboard(history);
+            UI.updateChart(history);
+          } catch (error) {
+            UI.displayError(error.message || 'Conversion failed');
+          }
+          return;
+        }
+
+        // Validate inputs for standard calculators
         if (!UI.validateInputs(inputs)) {
           UI.displayError('Please fill in all fields with valid values');
           return;
         }
 
-        let result;
-
-        // Handle special cases
-        if (formulaId === 'currency') {
-          result = await APIService.convertCurrency(
-            inputs.amount,
-            document.getElementById('from').value,
-            document.getElementById('to').value
-          );
-        } else if (formulaId === 'standard') {
-          // Standard calculator is handled differently
-          UI.displayError('Standard calculator not available in new version. Coming soon!');
+        // FIX: Look up calculator function using correct key
+        const calculatorFunc = Calculators[formulaId];
+        if (!calculatorFunc) {
+          UI.displayError(`Calculator not found: ${formulaId}`);
           return;
-        } else {
-          // Call calculator function
-          const calculatorFunc = Calculators[formulaId];
-          if (!calculatorFunc) {
-            UI.displayError(`Calculator not found: ${formulaId}`);
-            return;
-          }
-          result = calculatorFunc(...Object.values(inputs));
         }
+
+        // Call calculator with input values
+        const result = calculatorFunc(...Object.values(inputs));
 
         UI.displayResult(result, formulaId);
         const history = Storage.saveToHistory(formulaId, result);
