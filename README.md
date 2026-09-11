@@ -30,9 +30,9 @@ EconCalc is an **all-in-one calculator** for economic and financial calculations
 
 ## 🚀 Quick Start
 
-### No Installation Needed!
+### Install and run
 
-EconCalc is a **web-based application**. To use it:
+EconCalc is now a React application powered by Vite. To use it:
 
 1. **Clone the repository**
    ```bash
@@ -40,15 +40,19 @@ EconCalc is a **web-based application**. To use it:
    cd EconCalc
    ```
 
-2. **Open in your browser**
-   - Simply open `index.html` in any modern web browser (Chrome, Firefox, Safari, Edge)
-   - Or serve locally with Python:
-     ```bash
-     python -m http.server 8000
-     ```
-   - Then visit `http://localhost:8000` in your browser
+2. **Install dependencies and start the development server**
+   ```bash
+   npm install
+   npm run dev
+   ```
+   Then open the local URL printed by Vite (normally `http://localhost:5173`).
 
-3. **Start calculating!**
+3. **Create a production build**
+   ```bash
+   npm run build
+   ```
+
+4. **Start calculating!**
    - Select a calculator from the dropdown menu
    - Enter your values
    - Click "Calculate"
@@ -113,32 +117,22 @@ All your data stays **on your device** using browser storage (localStorage):
 
 ```
 EconCalc/
-├── index.html          # Main HTML structure - the page layout
-├── script.js           # All calculations and interactive features
-├── style.css           # Styling and responsive design
+├── src/
+│   ├── App.jsx         # React application, calculator state, and UI
+│   ├── main.jsx        # React entry point
+│   └── styles.css      # Responsive application styling
+├── package.json        # React/Vite scripts and dependencies
+├── vite.config.js      # Vite configuration
 ├── README.md           # This file!
 └── images/             # Background images (optional)
 ```
 
 ### How It Works (For Beginners)
 
-1. **index.html** - Defines what you see on the page
-   - Creates the calculator interface with buttons and input fields
-   - Loads Chart.js library for visualizations
-   - Links to style.css and script.js
-
-2. **script.js** - The "brain" of the application
-   - Listens for user interactions (clicks, typing)
-   - Performs calculations using JavaScript math functions
-   - Manages data in localStorage for persistence
-   - Updates the dashboard and charts
-   - Handles currency conversion via API
-
-3. **style.css** - Makes everything look beautiful
-   - Glass morphism design effect
-   - Responsive layout (works on mobile, tablet, desktop)
-   - Dark mode styles
-   - Button and input styling
+1. **React components** - Render the interface declaratively from application state.
+2. **React hooks** - Manage calculator values, history, favorites, theme, and loading states.
+3. **react-chartjs-2 + Chart.js** - Render the usage chart as a React component.
+4. **Lucide React** - Supply accessible, consistent interface icons.
 
 ## 🔄 Key JavaScript Concepts Used
 
@@ -188,10 +182,11 @@ Edit `style.css` to modify:
 
 ## 📊 Technologies Used
 
-- **HTML5** - Page structure
+- **React** - Component-based user interface
+- **Vite** - Development server and production bundler
+- **react-chartjs-2 + Chart.js** - Data visualization
+- **Lucide React** - Interface icon set
 - **CSS3** - Styling and responsive design
-- **JavaScript (Vanilla)** - Pure JavaScript, no frameworks
-- **Chart.js** - Data visualization library
 - **ER-API** - Free currency exchange API
 
 ## 🤝 Contributing
